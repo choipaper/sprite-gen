@@ -329,7 +329,7 @@ def main() -> int:
         for index, frame in enumerate(frames):
             output = state_dir / f"frame-{index}.png"
             atomic_save_image(frame, output)
-            output_paths.append(str(output.relative_to(run_dir)))
+            output_paths.append(output.relative_to(run_dir).as_posix())
 
         errors, warnings, frame_records = inspect_frames(frames, chroma_key, args)
         all_errors.extend(f"{state}: {error}" for error in errors)
